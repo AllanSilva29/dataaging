@@ -27,7 +27,7 @@ services:
     ports:
       - "${BACKEND_EXTERNAL_PORT:-8000}:8000"
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgresql://pgdataaging:testing@pgdataaging:5432/pgdataaging}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pgdataaging}:${POSTGRES_PASSWORD:-testing}@${POSTGRES_HOST:-pgdataaging}:5432/${POSTGRES_DB:-pgdataaging}
     volumes:
       - ./backend/src:/app
       - ./backend/requirements.txt:/app/requirements.txt
